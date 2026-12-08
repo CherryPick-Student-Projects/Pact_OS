@@ -11,15 +11,15 @@ describe('buildAccessibleFieldProps', () => {
     });
   });
 
-  it('rejects empty and whitespace-only field IDs', () => {
-    for (const fieldId of ['', ' \t']) {
+  it('rejects empty field IDs and IDs with internal whitespace', () => {
+    for (const fieldId of ['', ' \t', 'user email', 'user\temail']) {
       assert.throws(() => buildAccessibleFieldProps({ fieldId }), RangeError);
     }
   });
 
   it('links helper text and an error and marks the field required and invalid', () => {
     assert.deepEqual(buildAccessibleFieldProps({
-      fieldId: 'email',
+      fieldId: ' email ',
       hasHelperText: true,
       errorMessage: ' Enter a valid email address ',
       required: true,
