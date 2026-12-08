@@ -19,13 +19,14 @@ export function buildAccessibleFieldProps(
   config: FieldA11yConfig,
 ): BoundFieldAriaProps {
   const { fieldId, hasHelperText, errorMessage, required, extraDescribedByIds = [] } = config;
-  if (!fieldId.trim()) {
-    throw new RangeError('fieldId must not be blank');
+  const normalizedFieldId = fieldId.trim();
+  if (!normalizedFieldId || /\s/.test(normalizedFieldId)) {
+    throw new RangeError('fieldId must be non-empty and contain no internal whitespace');
   }
 
-  const helperId = `${fieldId}-helper`;
-  const errorId = `${fieldId}-error`;
-  const props: BoundFieldAriaProps = { id: fieldId, helperId, errorId };
+  const helperId = `${normalizedFieldId}-helper`;
+  const errorId = `${normalizedFieldId}-error`;
+  const props: BoundFieldAriaProps = { id: normalizedFieldId, helperId, errorId };
   const descriptionIds = new Set<string>();
 
   if (hasHelperText) {
